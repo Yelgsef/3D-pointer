@@ -81,6 +81,10 @@ In Unity, open `HumanoidSimulation/Assets/Scenes/HumanoidSimulation.unity` and e
 # Drive robot via keyboard teleop or click-to-navigate (run one at a time)
 ./scripts/start_teleop.sh
 ./scripts/start_navigation.sh
+
+# Closed-loop: automatically navigate to the pointed candidate object
+# (run alongside start_navigation.sh, not start_teleop.sh)
+./scripts/start_pointing_goal_bridge.sh
 ```
 
 ### Unity Play Mode Scenario Controls
