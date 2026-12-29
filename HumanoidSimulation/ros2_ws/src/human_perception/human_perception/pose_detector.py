@@ -10,7 +10,7 @@ import rclpy
 from geometry_msgs.msg import Point32
 from human_perception_msgs.msg import HumanDetection2D, HumanPose2D
 from rclpy.node import Node
-from sensor_msgs.msg import Image
+from sensor_msgs.msg import Image, RegionOfInterest
 
 
 KEYPOINT_NAMES = (
@@ -144,7 +144,6 @@ class HumanPoseDetector(Node):
         y0 = max(0, int(np.floor(top - margin_y)))
         x1 = min(width, int(np.ceil(right + margin_x)))
         y1 = min(height, int(np.ceil(bottom + margin_y)))
-        from sensor_msgs.msg import RegionOfInterest
 
         return RegionOfInterest(
             x_offset=x0,

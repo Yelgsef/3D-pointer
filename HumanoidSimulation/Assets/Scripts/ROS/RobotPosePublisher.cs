@@ -1,4 +1,3 @@
-using System;
 using RosMessageTypes.BuiltinInterfaces;
 using RosMessageTypes.Geometry;
 using RosMessageTypes.Std;
@@ -82,7 +81,7 @@ public sealed class RobotPosePublisher : MonoBehaviour
             new QuaternionMsg(orientation.x, orientation.y, orientation.z, orientation.w));
         ros.Publish(poseTopic, pose);
 
-        TimeMsg stamp = CreateRosTimestamp(DateTime.UtcNow);
+        TimeMsg stamp = RosTimeUtility.UtcNow();
         var baseTransform = new TransformStampedMsg(
             new HeaderMsg(stamp, mapFrame),
             baseFrame,
@@ -114,12 +113,5 @@ public sealed class RobotPosePublisher : MonoBehaviour
                 new Vector3Msg(translation.x, translation.y, translation.z),
                 new QuaternionMsg(rotation.x, rotation.y, rotation.z, rotation.w)));
         ros.Publish(staticTfInputTopic, new TFMessageMsg(new[] { cameraTransformMessage }));
-    }
-
-    private static TimeMsg CreateRosTimestamp(DateTime timeUtc)
-    {
-        long ticks = timeUtc.Ticks - DateTime.UnixEpoch.Ticks;
-        return new TimeMsg((int)(ticks / TimeSpan.TicksPerSecond),
-            (uint)((ticks % TimeSpan.TicksPerSecond) * 100L));
     }
 }

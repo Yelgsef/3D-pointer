@@ -13,7 +13,8 @@ public static class BuildHumanoidScene
     private const string MaterialFolder = "Assets/Materials";
     private const string AnimationFolder = "Assets/Animations";
 
-    [MenuItem("Humanoid Simulation/Build Demo Scene")]
+    // Legacy bootstrapper: overwrites HumanoidSimulation.unity with the initial primitive scene.
+    [MenuItem("Humanoid Simulation/Legacy/1. Build Demo Scene (Overwrites Scene)")]
     public static void Build()
     {
         EnsureFolder(MaterialFolder);

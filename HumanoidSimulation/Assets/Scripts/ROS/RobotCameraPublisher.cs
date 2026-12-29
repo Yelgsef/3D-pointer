@@ -203,7 +203,7 @@ public sealed class RobotCameraPublisher : MonoBehaviour
         if (SystemInfo.supportsAsyncGPUReadback && pendingCaptures.Count >= Mathf.Max(1, maxPendingReadbacks))
             return;
 
-        TimeMsg stamp = CreateRosTimestamp(DateTime.UtcNow);
+        TimeMsg stamp = RosTimeUtility.UtcNow();
         Graphics.Blit(Texture2D.blackTexture, linearDepthTexture, linearDepthMaterial);
 
         if (SystemInfo.supportsAsyncGPUReadback)
@@ -247,9 +247,7 @@ public sealed class RobotCameraPublisher : MonoBehaviour
             return;
         }
 
-        capture.rgbPixels = new byte[pixels.Length];
-        for (int row = 0; row < height; row++)
-            NativeArray<byte>.Copy(pixels, (height - row - 1) * rowBytes, capture.rgbPixels, row * rowBytes, rowBytes);
+        capture.rgbPixels = CopyFlippedRgb(pixels);
         CompleteReadback(capture);
     }
 
@@ -272,19 +270,7 @@ public sealed class RobotCameraPublisher : MonoBehaviour
             return;
         }
 
-        capture.depthPixels = new float[pixels.Length];
-        for (int row = 0; row < height; row++)
-        {
-            int sourceOffset = (height - row - 1) * width;
-            int destinationOffset = row * width;
-            for (int column = 0; column < width; column++)
-            {
-                float depth = pixels[sourceOffset + column];
-                capture.depthPixels[destinationOffset + column] =
-                    float.IsNaN(depth) || float.IsInfinity(depth) || depth <= 0f || depth >= captureCamera.farClipPlane
-                        ? 0f : depth;
-            }
-        }
+        capture.depthPixels = CopyFlippedDepth(pixels);
         CompleteReadback(capture);
     }
 
@@ -463,14 +449,6 @@ public sealed class RobotCameraPublisher : MonoBehaviour
         message.binning_x = 0;
         message.binning_y = 0;
         message.roi = message.roi ?? new RegionOfInterestMsg();
-    }
-
-    private static TimeMsg CreateRosTimestamp(DateTime acquisitionTimeUtc)
-    {
-        long unixTicks = acquisitionTimeUtc.Ticks - DateTime.UnixEpoch.Ticks;
-        int seconds = (int)(unixTicks / TimeSpan.TicksPerSecond);
-        uint nanoseconds = (uint)((unixTicks % TimeSpan.TicksPerSecond) * 100L);
-        return new TimeMsg(seconds, nanoseconds);
     }
 
     private void WarnReadbackFailure(string message)

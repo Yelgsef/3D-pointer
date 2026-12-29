@@ -1,5 +1,3 @@
-using System;
-using RosMessageTypes.BuiltinInterfaces;
 using RosMessageTypes.Geometry;
 using RosMessageTypes.Std;
 using Unity.Robotics.ROSTCPConnector;
@@ -59,10 +57,7 @@ public sealed class ClickGoalPublisher : MonoBehaviour
             return;
 
         Vector3<FLU> position = destination.To<FLU>();
-        DateTime utcNow = DateTime.UtcNow;
-        long seconds = new DateTimeOffset(utcNow).ToUnixTimeSeconds();
-        uint nanoseconds = (uint)(utcNow.Ticks % TimeSpan.TicksPerSecond * 100);
-        var header = new HeaderMsg(new TimeMsg((int)seconds, nanoseconds), frameId);
+        var header = new HeaderMsg(RosTimeUtility.UtcNow(), frameId);
         var pose = new PoseMsg(
             new PointMsg(position.x, position.y, position.z),
             Quaternion.identity.To<FLU>());

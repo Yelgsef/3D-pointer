@@ -11,7 +11,8 @@ public static class InstallRiggedHumanTarget
     private const string ModelPath = "Assets/Characters/HumanTarget_Rigged.fbx";
     private const string GestureControllerPath = "Assets/Animations/HumanTargetGestures.controller";
 
-    [MenuItem("Humanoid Simulation/Install Rigged Human Target")]
+    // Legacy migration step: installs HumanTarget_Rigged.fbx and pointing targets onto HumanTarget.
+    [MenuItem("Humanoid Simulation/Legacy/3. Install Rigged Human Target")]
     public static void Install()
     {
         Scene scene = SceneManager.GetActiveScene();

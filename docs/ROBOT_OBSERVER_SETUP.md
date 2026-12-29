@@ -5,7 +5,7 @@ It preserves the original ground, obstacle, lighting, ROS connection, waypoint
 navigation, Main Camera, F1-F7 scenario controls, and robot-mounted camera. The
 scene separates the mobile `RobotObserver` from the skinned `HumanTarget`.
 
-![Play Mode showing RobotObserver, HumanTarget, and the live Robot POV inset](../HumanoidSimulation/Assets/Screenshots/RobotObserver-PlayMode.png)
+![Play Mode showing RobotObserver, HumanTarget, and the live Robot POV inset](evidence/robot-observer-playmode.png)
 
 ## Scene hierarchy
 

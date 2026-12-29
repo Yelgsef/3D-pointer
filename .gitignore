@@ -1,40 +1,73 @@
-# Unity-generated files
+# Unity generated folders & artifacts
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]serSettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
 HumanoidSimulation/[Ll]ibrary/
 HumanoidSimulation/[Tt]emp/
 HumanoidSimulation/[Oo]bj/
 HumanoidSimulation/[Bb]uild/
 HumanoidSimulation/[Bb]uilds/
 HumanoidSimulation/[Ll]ogs/
-HumanoidSimulation/[Mm]emoryCaptures/
 HumanoidSimulation/[Uu]serSettings/
+HumanoidSimulation/[Mm]emoryCaptures/
+HumanoidSimulation/[Rr]ecordings/
+HumanoidSimulation/Assets/_Recovery/
+HumanoidSimulation/Assets/_Recovery.meta
 HumanoidSimulation/Assets/Temp/
 HumanoidSimulation/Assets/Temp.meta
+HumanoidSimulation/Assets/AssetStoreTools*
+HumanoidSimulation/Assets/AddressableAssetsData/*/*.bin*
+HumanoidSimulation/Assets/StreamingAssets/aa.meta
+HumanoidSimulation/Assets/StreamingAssets/aa/*
 HumanoidSimulation/mono_crash.*
+
+# Unity IDE / build files
 *.csproj
+*.unityproj
 *.sln
 *.slnx
-*.unityproj
+*.suo
+*.tmp
+*.user
+*.userprefs
 *.pidb
 *.booproj
-*.svclog
+*.svd
 *.pdb
 *.mdb
 *.opendb
 *.VC.db
-*.tmp
-*.user
-*.userprefs
-*.suo
+*.svclog
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-build.properties
 .vs/
+.idea/
 
-# ROS 2 workspace outputs and local endpoint checkout
+# ROS 2 workspace outputs and external endpoint checkout
 /log/
 /instructions/
 HumanoidSimulation/ros2_ws/build/
 HumanoidSimulation/ros2_ws/install/
 HumanoidSimulation/ros2_ws/log/
 HumanoidSimulation/ros2_ws/src/ros_tcp_endpoint/
+
+# Python / testing / virtualenvs
 __pycache__/
+*.py[cod]
 .pytest_cache/
 .venv/
 venv/
+
+# OS files
+.DS_Store
+Thumbs.db

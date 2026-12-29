@@ -188,7 +188,7 @@ if [[ -z "$unity_editor" ]]; then
     done
 fi
 
-if pgrep -af '[U]nity.*-projectpath .*HumanoidSimulation' >/dev/null; then
+if pgrep -iaf '[U]nity.*-projectPath .*HumanoidSimulation' >/dev/null; then
     echo "Unity Editor is already open for this project."
 elif [[ -n "$unity_editor" && -x "$unity_editor" ]]; then
     setsid "$unity_editor" -projectPath "$ROOT_DIR/HumanoidSimulation" </dev/null >"$STATE_DIR/unity.log" 2>&1 &

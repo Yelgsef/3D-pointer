@@ -48,7 +48,7 @@ Capture a paired image and CameraInfo sample:
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-python3 scripts/capture_robot_camera.py --frames 12 --output /tmp/robot-camera.png
+python3 scripts/tools/capture_robot_camera.py --frames 12 --output /tmp/robot-camera.png
 ```
 
 The script checks encoding, byte count, step, dimensions, timestamps, and frame

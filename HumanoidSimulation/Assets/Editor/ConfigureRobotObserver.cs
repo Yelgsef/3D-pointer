@@ -10,7 +10,8 @@ public static class ConfigureRobotObserver
     private const string ScenePath = "Assets/Scenes/HumanoidSimulation.unity";
     private const string RenderTexturePath = "Assets/RobotVision/RenderTextures/RobotEyeRT.renderTexture";
 
-    [MenuItem("Humanoid Simulation/Configure Robot Observer")]
+    // Legacy migration step: converts the initial Humanoid scene into RobotObserver + HumanTarget.
+    [MenuItem("Humanoid Simulation/Legacy/2. Configure Robot Observer")]
     public static void Configure()
     {
         var scene = SceneManager.GetActiveScene();

@@ -52,7 +52,7 @@ public sealed class SimulationGroundTruthPublisher : MonoBehaviour
         if (targetObjectB == null) targetObjectB = GameObject.Find("TargetObjectB")?.transform;
         if (robotCamera == null)
         {
-            Camera[] cameras = FindObjectsOfType<Camera>();
+            Camera[] cameras = FindObjectsByType<Camera>(FindObjectsSortMode.None);
             foreach (Camera candidate in cameras)
                 if (candidate.name == "RobotEyeCamera") { robotCamera = candidate.transform; break; }
         }
@@ -71,7 +71,7 @@ public sealed class SimulationGroundTruthPublisher : MonoBehaviour
         if (Time.unscaledTime < nextPublishTime) return;
         nextPublishTime = Time.unscaledTime + 1f / publishRate;
         DateTime now = DateTime.UtcNow;
-        TimeMsg stamp = ToRosTime(now);
+        TimeMsg stamp = RosTimeUtility.ToRosTime(now);
         PublishJoints(stamp);
         PublishObjects(stamp);
         PublishPointing(stamp, now);
@@ -161,13 +161,6 @@ public sealed class SimulationGroundTruthPublisher : MonoBehaviour
         string value = string.Format("{{\"stamp_utc\":\"{0:O}\",\"frame_id\":\"{1}\",\"human_visible\":{2}}}",
             now, worldFrame, visible ? "true" : "false");
         ros.Publish("/simulation/ground_truth/camera_visibility", new StringMsg(value));
-    }
-
-    private static TimeMsg ToRosTime(DateTime utc)
-    {
-        long ticks = utc.Ticks - DateTime.UnixEpoch.Ticks;
-        return new TimeMsg((int)(ticks / TimeSpan.TicksPerSecond),
-            (uint)((ticks % TimeSpan.TicksPerSecond) * 100L));
     }
 
     private static GeometryMessages.PointMsg ToPoint(Vector3 position)

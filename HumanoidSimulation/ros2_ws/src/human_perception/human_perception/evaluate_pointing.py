@@ -19,7 +19,11 @@ from human_perception.evaluation_geometry import (
     keypoint_error_metrics,
     pointing_angular_error,
 )
-from human_perception.pointing_geometry import rotate_by_quaternion, transform_point
+from human_perception.pointing_geometry import (
+    DEFAULT_CANDIDATES,
+    rotate_by_quaternion,
+    transform_point,
+)
 
 
 class PointingTrialLogger(Node):
@@ -189,7 +193,7 @@ class PointingTrialLogger(Node):
     def object_positions(self, stamp_ns):
         if not self.is_near(self.truth_objects, stamp_ns):
             return ""
-        names = ("TargetObjectA", "TargetObjectB")
+        names = tuple(DEFAULT_CANDIDATES.keys())
         return json.dumps({
             name: [pose.position.x, pose.position.y, pose.position.z]
             for name, pose in zip(names, self.truth_objects.poses)
