@@ -1,3 +1,5 @@
+using RosMessageTypes.Std;
+using Unity.Robotics.ROSTCPConnector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -63,7 +65,7 @@ public sealed class RobotObserverScenarioControls : MonoBehaviour
     private void SetHuman(Vector3 position, Quaternion rotation)
     {
         turningToHuman = false;
-        humanTarget.SetPositionAndRotation(position, rotation);
+        Teleport(humanTarget, position, rotation);
     }
 
     private void PlaceOccluder()
@@ -77,12 +79,28 @@ public sealed class RobotObserverScenarioControls : MonoBehaviour
     private void ResetScenario()
     {
         turningToHuman = false;
-        robotObserver.SetPositionAndRotation(robotStart, robotStartRotation);
-        humanTarget.SetPositionAndRotation(humanStart, humanStartRotation);
+        Teleport(robotObserver, robotStart, robotStartRotation);
+        Teleport(humanTarget, humanStart, humanStartRotation);
+        if (humanGestures != null)
+            humanGestures.SetGesture(HumanTargetGesture.Idle);
         if (obstacle != null)
         {
             obstacle.position = obstacleStart;
             obstacle.localScale = obstacleStartScale;
         }
+
+        var ros = ROSConnection.GetOrCreateInstance();
+        if (ros != null && ros.GetTopic("/goal_cancel") != null)
+            ros.Publish("/goal_cancel", new BoolMsg(true));
+    }
+
+    private static void Teleport(Transform target, Vector3 position, Quaternion rotation)
+    {
+        if (target == null) return;
+        var controller = target.GetComponent<CharacterController>();
+        bool wasEnabled = controller != null && controller.enabled;
+        if (wasEnabled) controller.enabled = false;
+        target.SetPositionAndRotation(position, rotation);
+        if (wasEnabled) controller.enabled = true;
     }
 }
