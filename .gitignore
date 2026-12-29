@@ -51,6 +51,7 @@ unity/mono_crash.*
 sysinfo.txt
 crashlytics-build.properties
 .vs/
+.vscode/
 .idea/
 
 # ROS 2 workspace outputs and external endpoint checkout
