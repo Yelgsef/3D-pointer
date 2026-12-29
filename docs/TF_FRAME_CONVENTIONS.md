@@ -64,7 +64,7 @@ The measured `/tf` chain and arithmetic are recorded in
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-source HumanoidSimulation/ros2_ws/install/setup.bash
+source ros2_ws/install/setup.bash
 ros2 run tf2_ros tf2_echo map robot_camera_optical_frame
 ```
 
@@ -72,8 +72,8 @@ Coordinate conversion and projection unit tests:
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-source HumanoidSimulation/ros2_ws/install/setup.bash
+source ros2_ws/install/setup.bash
 python3 -m pytest -q \
-  HumanoidSimulation/ros2_ws/src/humanoid_navigation/test \
-  HumanoidSimulation/ros2_ws/src/human_perception/test
+  ros2_ws/src/humanoid_navigation/test \
+  ros2_ws/src/human_perception/test
 ```

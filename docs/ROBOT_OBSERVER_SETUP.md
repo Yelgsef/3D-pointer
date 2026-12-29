@@ -1,6 +1,6 @@
 # Robot Observer Setup
 
-The active scene is `HumanoidSimulation/Assets/Scenes/HumanoidSimulation.unity`.
+The active scene is `unity/Assets/Scenes/HumanoidSimulation.unity`.
 It preserves the original ground, obstacle, lighting, ROS connection, waypoint
 navigation, Main Camera, F1-F7 scenario controls, and robot-mounted camera. The
 scene separates the mobile `RobotObserver` from the skinned `HumanTarget`.

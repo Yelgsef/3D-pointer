@@ -31,7 +31,7 @@ modified.
 ```bash
 ./scripts/setup_perception_venv.sh
 source /opt/ros/jazzy/setup.bash
-cd HumanoidSimulation/ros2_ws
+cd ros2_ws
 colcon build --symlink-install --packages-up-to human_perception
 cd ../..
 ./scripts/start_human_perception.sh
@@ -64,7 +64,7 @@ ground-truth skeleton data.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-source HumanoidSimulation/ros2_ws/install/setup.bash
+source ros2_ws/install/setup.bash
 PYTHONNOUSERSITE=1 .venv/bin/python -m human_perception.evaluate \
   --scenario F1 --frames 30 --output docs/evidence/perception-f1.json \
   --debug-output docs/evidence/perception-debug-f1.png

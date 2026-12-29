@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WS_SETUP="$ROOT_DIR/HumanoidSimulation/ros2_ws/install/setup.bash"
+WS_SETUP="$ROOT_DIR/ros2_ws/install/setup.bash"
 LINEAR="${1:-0.8}"
 YAW="${2:-0.0}"
 DURATION="${3:-1.0}"

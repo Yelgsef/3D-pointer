@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WS_DIR="$ROOT_DIR/HumanoidSimulation/ros2_ws"
+WS_DIR="$ROOT_DIR/ros2_ws"
 ENDPOINT_DIR="$WS_DIR/src/ros_tcp_endpoint"
 
 unset CONDA_PREFIX CONDA_DEFAULT_ENV CONDA_PYTHON_EXE PYTHONHOME PYTHONPATH || true

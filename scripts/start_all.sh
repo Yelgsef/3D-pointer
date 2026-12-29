@@ -2,8 +2,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WS_DIR="$ROOT_DIR/HumanoidSimulation/ros2_ws"
-STATE_DIR="$ROOT_DIR/HumanoidSimulation/Logs/start_all"
+WS_DIR="$ROOT_DIR/ros2_ws"
+STATE_DIR="$ROOT_DIR/unity/Logs/start_all"
 ENDPOINT_PID_FILE="$STATE_DIR/endpoint.pid"
 PERCEPTION_PID_FILE="$STATE_DIR/perception.pid"
 POSE_3D_PID_FILE="$STATE_DIR/pose_3d.pid"
@@ -94,7 +94,7 @@ if [[ "${1:-}" == "--stop" ]]; then
     stop_owned_process "$PERCEPTION_PID_FILE" "human perception" "human_perception.pose_detector"
     stop_owned_process "$TF_RELAY_PID_FILE" "static TF relay" "static_tf_relay"
     stop_owned_process "$ENDPOINT_PID_FILE" "ROS TCP endpoint" "default_server_endpoint"
-    stop_owned_process "$UNITY_PID_FILE" "Unity Editor" "-projectPath $ROOT_DIR/HumanoidSimulation"
+    stop_owned_process "$UNITY_PID_FILE" "Unity Editor" "-projectPath $ROOT_DIR/unity"
     exit 0
 elif [[ "${1:-}" == "--stop-perception" ]]; then
     stop_owned_process "$POINTING_PID_FILE" "pointing estimator" "human_perception.pointing_estimator"
@@ -188,14 +188,14 @@ if [[ -z "$unity_editor" ]]; then
     done
 fi
 
-if pgrep -iaf '[U]nity.*-projectPath .*HumanoidSimulation' >/dev/null; then
+if pgrep -iaf '[U]nity.*-projectPath .*3Dpointer/unity' >/dev/null; then
     echo "Unity Editor is already open for this project."
 elif [[ -n "$unity_editor" && -x "$unity_editor" ]]; then
-    setsid "$unity_editor" -projectPath "$ROOT_DIR/HumanoidSimulation" </dev/null >"$STATE_DIR/unity.log" 2>&1 &
+    setsid "$unity_editor" -projectPath "$ROOT_DIR/unity" </dev/null >"$STATE_DIR/unity.log" 2>&1 &
     echo "$!" >"$UNITY_PID_FILE"
     echo "Opened the Unity project (PID $(<"$UNITY_PID_FILE")). Enter Play Mode in the Editor."
 else
-    echo "Unity Editor was not found. Open HumanoidSimulation/ in Unity Hub, then enter Play Mode."
+    echo "Unity Editor was not found. Open unity/ in Unity Hub, then enter Play Mode."
     echo "Set UNITY_EDITOR=/path/to/Editor/Unity to let this script open it next time."
 fi
 

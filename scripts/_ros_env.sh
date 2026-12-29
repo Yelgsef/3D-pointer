@@ -2,7 +2,7 @@
 # Shared ROS 2 Jazzy + workspace environment helper for repo scripts.
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WS_DIR="$ROOT_DIR/HumanoidSimulation/ros2_ws"
+WS_DIR="$ROOT_DIR/ros2_ws"
 
 unset CONDA_PREFIX CONDA_DEFAULT_ENV CONDA_PYTHON_EXE PYTHONHOME PYTHONPATH || true
 export PATH="/opt/ros/jazzy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"

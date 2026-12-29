@@ -2,7 +2,7 @@
 
 ## Architecture
 
-`HumanoidSimulation/` is the Unity 6 project. The active scene,
+`unity/` is the Unity 6 project. The active scene,
 `Assets/Scenes/HumanoidSimulation.unity`, separates a mobile `RobotObserver`
 from a rigged `HumanTarget`. Unity `6000.6.3f1` uses ROS-TCP-Connector 0.7.0 to
 connect to the ROS 2 Jazzy TCP endpoint at `127.0.0.1:10000`.
@@ -60,10 +60,10 @@ Unity Editor together:
 
 If Unity is installed outside `~/Unity/Hub/Editor/`, set `UNITY_EDITOR` to its
 executable path before running `start_all.sh`. The script opens the
-`HumanoidSimulation/` project when it can find Unity, but Unity still requires
+`unity/` project when it can find Unity, but Unity still requires
 you to open `Assets/Scenes/HumanoidSimulation.unity` if needed and enter Play
 Mode. `ROSConnection` then connects to port 10000. Startup logs are saved under
-`HumanoidSimulation/Logs/start_all/`.
+`unity/Logs/start_all/`.
 
 Stop the endpoint, perception node, and Unity Editor started by the script
 with:
@@ -152,8 +152,8 @@ pointing-object inference remain future work. See
 ./scripts/check_ros_topics.sh
 ./scripts/test_cmd_vel.sh 0.8 0.0 1.5
 source /opt/ros/jazzy/setup.bash
-source HumanoidSimulation/ros2_ws/install/setup.bash
-python3 -m pytest HumanoidSimulation/ros2_ws/src/humanoid_navigation/test
+source ros2_ws/install/setup.bash
+python3 -m pytest ros2_ws/src/humanoid_navigation/test
 ```
 
 To validate the RGB stream and paired CameraInfo, follow

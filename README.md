@@ -6,7 +6,7 @@ A Unity 6 + ROS 2 Jazzy simulation and perception pipeline where a mobile robot 
 
 ```text
 .
-├── HumanoidSimulation/              # Unity 6 (6000.6.3f1) project
+├── unity/                           # Unity 6 (6000.6.3f1) project
 │   ├── Assets/
 │   │   ├── Animations/              # Animator controllers & clips
 │   │   ├── Characters/              # Rigged low-poly HumanTarget FBX
@@ -21,9 +21,10 @@ A Unity 6 + ROS 2 Jazzy simulation and perception pipeline where a mobile robot 
 │   │   │   └── RobotObserverScenarioControls.cs
 │   │   └── Shaders/                 # Linear metric depth shader
 │   ├── Packages/                    # Unity Package Manager manifest & lock
-│   ├── ProjectSettings/             # Unity project configuration
-│   └── ros2_ws/src/                 # ROS 2 Jazzy packages
-│       ├── human_perception/        # 2D pose, 3D RGB-D pose, pointing estimator, evaluators
+│   └── ProjectSettings/             # Unity project configuration
+├── ros2_ws/                         # ROS 2 Jazzy workspace
+│   └── src/
+│       ├── human_perception/        # 2D pose, 3D RGB-D pose, pointing estimator, goal bridge
 │       ├── human_perception_msgs/   # Custom ROS 2 message definitions
 │       ├── humanoid_navigation/     # Proportional waypoint controller
 │       └── unity_tf_bridge/         # Transient-local /tf_static relay
@@ -63,7 +64,7 @@ A Unity 6 + ROS 2 Jazzy simulation and perception pipeline where a mobile robot 
 ./scripts/start_all.sh
 ```
 
-In Unity, open `HumanoidSimulation/Assets/Scenes/HumanoidSimulation.unity` and enter **Play Mode**.
+In Unity, open `unity/Assets/Scenes/HumanoidSimulation.unity` and enter **Play Mode**.
 
 ### Useful Runtime Commands
 
@@ -103,8 +104,8 @@ Focus the Unity Game view and press:
 
 ```bash
 bash -c 'source scripts/_ros_env.sh && source_ros_env true && python3 -m pytest \
-  HumanoidSimulation/ros2_ws/src/humanoid_navigation/test \
-  HumanoidSimulation/ros2_ws/src/human_perception/test'
+  ros2_ws/src/humanoid_navigation/test \
+  ros2_ws/src/human_perception/test'
 ```
 
 ## Documentation
